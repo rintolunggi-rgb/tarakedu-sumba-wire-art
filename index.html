@@ -1,0 +1,354 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#121212">
+  <meta name="description" content="Hand-woven Sumba wire art by TARAKEDU. Explore handcrafted necklaces and earrings for boutiques and wholesale.">
+  <title>TARAKEDU — Sumba Wire Art</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600;700&family=Inter:wght@300;400;500;600&family=Playfair+Display:wght@400;600&display=swap" rel="stylesheet">
+  <style>
+    :root{color-scheme:dark;--black:#121212;--charcoal:#1a1a1a;--panel:#20201e;--gold:#c8a96e;--gold-light:#dfc492;--cream:#f5f3ef;--muted:#a39e93;--line:rgba(200,169,110,.22);--serif:"Cormorant Garamond",Georgia,serif;--display:"Playfair Display",Georgia,serif;--sans:Inter,system-ui,sans-serif}
+    *{box-sizing:border-box}html{scroll-behavior:smooth;scroll-padding-top:84px}body{margin:0;background:var(--black);color:var(--cream);font-family:var(--sans);font-weight:300;line-height:1.6}button,input,textarea{font:inherit}button,a{-webkit-tap-highlight-color:transparent}a{color:inherit;text-decoration:none}button{color:inherit}::selection{background:var(--gold);color:var(--black)}:focus-visible{outline:2px solid var(--gold-light);outline-offset:3px}
+    .wrap{width:min(1160px,calc(100% - 44px));margin-inline:auto}.eyebrow{color:var(--gold);font-size:.68rem;letter-spacing:.28em;text-transform:uppercase}.serif{font-family:var(--serif)}.display{font-family:var(--display)}.muted{color:var(--muted)}
+    header{height:78px;position:fixed;z-index:20;inset:0 0 auto;background:rgba(18,18,18,.92);backdrop-filter:blur(14px);border-bottom:1px solid rgba(200,169,110,.13)}.nav{height:100%;display:flex;align-items:center;justify-content:space-between}.brand{display:grid;line-height:1.1}.brand strong{font:600 1.3rem var(--display);letter-spacing:.2em}.brand small{margin-top:5px;color:var(--gold);font-size:.58rem;letter-spacing:.31em;text-transform:uppercase}.nav-links{display:flex;gap:30px;align-items:center;font-size:.67rem;letter-spacing:.16em;text-transform:uppercase;color:#ddd9d1}.nav-links a:hover,.nav-links a:focus-visible{color:var(--gold)}.nav-tools{display:flex;align-items:center;gap:12px}.lang{display:flex;padding:3px;border:1px solid var(--line);border-radius:30px}.lang button{border:0;background:none;color:var(--muted);padding:5px 10px;border-radius:20px;font-size:.65rem;cursor:pointer}.lang button.active{background:var(--gold);color:var(--black);font-weight:600}.menu-toggle{display:none;background:none;border:1px solid var(--line);border-radius:50%;width:40px;height:40px;font-size:1.2rem;cursor:pointer}
+    .hero{min-height:690px;height:91vh;max-height:900px;display:grid;place-items:center;text-align:center;padding:110px 20px 70px;position:relative;overflow:hidden;background:radial-gradient(ellipse at 50% 35%,rgba(200,169,110,.13),transparent 52%),linear-gradient(180deg,rgba(18,18,18,.15),var(--black))}.hero:after{content:"";position:absolute;inset:auto 0 0;height:130px;background:linear-gradient(transparent,var(--black));pointer-events:none}.hero-content{max-width:780px;position:relative;z-index:1}.hero-mark{display:flex;justify-content:center;align-items:center;gap:14px;margin-bottom:20px}.hero-mark:before,.hero-mark:after{content:"";height:1px;width:34px;background:var(--gold)}h1{font:400 clamp(3.5rem,10vw,7.2rem)/1.1 var(--display);letter-spacing:.16em;margin:0 0 3px}.hero-subtitle{font:500 clamp(1.2rem,3vw,2rem) var(--serif);letter-spacing:.27em;text-transform:uppercase;color:var(--gold);margin:0}.tagline{font:italic 500 clamp(1.25rem,3vw,1.8rem) var(--serif);margin:27px 0 8px}.hero-copy{max-width:620px;margin:0 auto;color:var(--muted);font-size:.91rem;line-height:1.9}.actions{display:flex;justify-content:center;gap:12px;margin-top:30px}.button{display:inline-flex;justify-content:center;align-items:center;min-height:48px;padding:0 26px;border-radius:30px;border:1px solid var(--gold);font-size:.66rem;font-weight:600;letter-spacing:.17em;text-transform:uppercase;cursor:pointer;transition:.2s}.button.primary{background:var(--gold);color:var(--black)}.button.primary:hover{background:var(--gold-light);border-color:var(--gold-light)}.button.outline{color:var(--cream);background:transparent}.button.outline:hover{color:var(--gold);background:rgba(200,169,110,.06)}
+    section{padding:90px 0}.story{background:var(--charcoal);border-block:1px solid rgba(200,169,110,.12)}.story-grid{display:grid;grid-template-columns:.85fr 1.15fr;gap:70px;align-items:center}.spec-card,.feature,.form-card{background:var(--black);border:1px solid var(--line);border-radius:18px}.spec-card{padding:30px}.spec-card h2{font:500 1.9rem/1.1 var(--serif);margin:9px 0 22px}.spec{display:flex;justify-content:space-between;gap:14px;padding:12px 0;border-bottom:1px solid rgba(200,169,110,.14);font-size:.78rem}.spec:last-child{border:0;padding-bottom:0}.spec dt{color:var(--muted);text-transform:uppercase;letter-spacing:.12em;font-size:.65rem}.spec dd{margin:0;text-align:right;color:var(--gold-light)}.story-copy h2,.section-heading h2{font:400 clamp(2.2rem,4vw,3.35rem)/1.15 var(--display);margin:12px 0 18px}.story-copy p{color:var(--muted);font-size:.94rem;line-height:1.9;margin:0}
+    .section-heading{text-align:center;max-width:660px;margin:0 auto 34px}.section-heading h2{margin-bottom:0}.filters{display:flex;justify-content:center;gap:9px;margin:0 0 34px}.filter{padding:9px 18px;background:none;border:1px solid var(--line);border-radius:24px;color:#d9d4ca;text-transform:uppercase;letter-spacing:.13em;font-size:.62rem;cursor:pointer}.filter:hover,.filter.active{background:var(--gold);border-color:var(--gold);color:var(--black);font-weight:600}.product-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:22px}.product-card{overflow:hidden;border:1px solid rgba(200,169,110,.14);border-radius:16px;background:var(--charcoal);transition:transform .25s,border-color .25s}.product-card:hover{transform:translateY(-4px);border-color:rgba(200,169,110,.55)}.product-art{height:230px;display:grid;place-items:center;position:relative;overflow:hidden;background:radial-gradient(ellipse at 50% 46%,rgba(200,169,110,.14),transparent 65%),#171715}.product-art:before{content:"";position:absolute;width:175px;height:175px;border:1px solid rgba(200,169,110,.08);border-radius:50%}.product-art svg{width:152px;height:178px;position:relative;filter:drop-shadow(0 8px 18px rgba(0,0,0,.4))}.product-info{padding:17px 17px 18px}.product-code{font-size:.62rem;color:var(--gold);letter-spacing:.12em}.product-info h3{font:500 1.45rem var(--serif);margin:5px 0 2px}.product-meta{display:flex;justify-content:space-between;align-items:center;color:var(--muted);font-size:.7rem}.details-link{background:none;border:0;padding:4px 0;color:var(--gold-light);font-size:.64rem;letter-spacing:.1em;text-transform:uppercase;cursor:pointer}.details-link:hover{color:white}
+    .export{background:var(--charcoal);border-block:1px solid rgba(200,169,110,.12)}.features{display:grid;grid-template-columns:repeat(4,1fr);gap:17px}.feature{padding:22px;background:var(--black)}.feature-num{font:500 1.75rem var(--serif);color:var(--gold)}.feature h3{font:500 1.35rem var(--serif);margin:6px 0}.feature p{color:var(--muted);font-size:.78rem;line-height:1.75;margin:0}
+    .inquiry{padding:90px 0}.form-card{background:var(--charcoal);padding:42px;max-width:810px;margin:auto}.form-card .section-heading{margin-bottom:26px}.form-grid{display:grid;grid-template-columns:1fr 1fr;gap:14px}.form-card input,.form-card textarea{width:100%;padding:13px 15px;border:1px solid var(--line);border-radius:10px;background:var(--black);color:var(--cream);font-size:.8rem}.form-card input::placeholder,.form-card textarea::placeholder{color:#827d73}.form-card textarea{resize:vertical;min-height:112px;margin-top:14px}.form-submit{text-align:center;margin-top:19px}.form-note{font-size:.68rem;color:var(--muted);text-align:center;margin:14px 0 0}.form-status{min-height:1.4em;color:var(--gold-light);font-size:.75rem;text-align:center;margin:10px 0 0}
+    footer{border-top:1px solid rgba(200,169,110,.15);padding:32px 0}.footer-inner{display:flex;align-items:center;justify-content:space-between;gap:20px}.copyright{font-size:.68rem;color:var(--muted)}
+    .modal{position:fixed;z-index:40;inset:0;padding:20px;background:rgba(0,0,0,.84);backdrop-filter:blur(8px);display:none;place-items:center}.modal.open{display:grid}.modal-card{position:relative;width:min(780px,100%);max-height:90vh;overflow:auto;display:grid;grid-template-columns:1fr 1fr;background:var(--charcoal);border:1px solid var(--line);border-radius:20px}.modal .product-art{height:100%;min-height:350px}.modal-copy{padding:38px;display:flex;flex-direction:column;justify-content:center}.modal-copy h2{font:500 2.3rem var(--serif);margin:12px 0}.modal-copy p{font-size:.85rem;color:var(--muted);line-height:1.8}.modal-close{position:absolute;z-index:2;right:13px;top:13px;border:1px solid var(--line);background:var(--black);border-radius:50%;width:37px;height:37px;font-size:1.3rem;cursor:pointer}.hidden{display:none!important}
+    .catalog-toolbar{display:flex;justify-content:center;margin:-18px 0 28px}.edit-catalog-btn{border:1px solid var(--line);background:transparent;border-radius:24px;padding:9px 16px;color:var(--gold-light);font-size:.62rem;letter-spacing:.12em;text-transform:uppercase;cursor:pointer}.edit-catalog-btn:hover{border-color:var(--gold);color:var(--gold)}
+    .product-photo{position:absolute;inset:0;z-index:1;width:100%;height:100%;padding:8px;object-fit:contain;background:#171715}.photo-grid{position:relative;z-index:1;display:grid;grid-template-columns:repeat(2,1fr);gap:4px;width:100%;height:100%}.photo-grid img{width:100%;height:100%;object-fit:contain;background:#171715}.photo-grid.many{grid-template-columns:repeat(3,1fr)}
+    .admin-modal{z-index:60}.admin-card{width:min(980px,100%);max-height:92vh;overflow:auto;position:relative;background:var(--charcoal);border:1px solid var(--line);border-radius:20px;padding:28px}.admin-head{display:flex;align-items:center;justify-content:space-between;gap:15px;margin-bottom:18px}.admin-head h2{font:500 2rem var(--serif);margin:0}.admin-grid{display:grid;grid-template-columns:290px 1fr;gap:20px}.admin-list{max-height:570px;overflow:auto;border-right:1px solid var(--line);padding-right:16px}.admin-item{width:100%;display:flex;align-items:center;justify-content:space-between;gap:10px;padding:10px;border:1px solid var(--line);border-radius:10px;background:var(--black);margin-bottom:8px;text-align:left;cursor:pointer}.admin-item.active{border-color:var(--gold);background:rgba(200,169,110,.08)}.admin-item strong{font-size:.78rem}.admin-item small{display:block;color:var(--muted);font-size:.62rem}.admin-form label{display:block;color:var(--muted);font-size:.66rem;text-transform:uppercase;letter-spacing:.12em;margin:12px 0 6px}.admin-form input,.admin-form select,.admin-form textarea{width:100%;background:var(--black);color:var(--cream);border:1px solid var(--line);border-radius:9px;padding:11px 12px;font-size:.78rem}.admin-form textarea{min-height:78px;resize:vertical}.admin-two{display:grid;grid-template-columns:1fr 1fr;gap:12px}.photo-drop{border:1px dashed var(--gold);border-radius:12px;padding:14px;text-align:center;margin-top:10px}.photo-drop input{border:0;padding:0}.photo-previews{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:8px;margin-top:10px}.photo-preview{position:relative;height:78px}.photo-preview img{width:100%;height:100%;object-fit:cover;border-radius:7px}.photo-preview button{position:absolute;right:3px;top:3px;width:20px;height:20px;border:0;border-radius:50%;background:#111;color:white;cursor:pointer}.admin-actions{display:flex;justify-content:flex-end;gap:8px;margin-top:16px}.admin-actions .danger{border-color:#8f3e35;color:#d69a90}.admin-status{min-height:20px;color:var(--gold-light);font-size:.72rem;margin:8px 0 0}
+    @media(max-width:900px){.nav-links{gap:17px;font-size:.59rem}.product-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.features{grid-template-columns:repeat(2,1fr)}.story-grid{gap:38px}}
+    @media(max-width:680px){.wrap{width:min(100% - 34px,560px)}header{height:70px}.brand strong{font-size:1.1rem}.nav-links{display:none;position:absolute;top:69px;left:0;right:0;padding:12px 22px 18px;background:var(--charcoal);border-bottom:1px solid var(--line)}.nav-links.open{display:grid;gap:0}.nav-links a{padding:12px 0;border-bottom:1px solid rgba(200,169,110,.1)}.menu-toggle{display:block}.hero{height:auto;min-height:680px;padding-top:110px}.hero-copy{font-size:.83rem}.actions{flex-direction:column;max-width:280px;margin:26px auto 0;width:100%}.story-grid{grid-template-columns:1fr;gap:35px}section{padding:70px 0}.product-grid{gap:12px}.product-art{height:180px}.product-art svg{width:125px;height:150px}.product-info{padding:13px}.product-info h3{font-size:1.24rem}.product-meta{font-size:.64rem}.filters{gap:6px}.filter{padding:8px 13px;font-size:.58rem}.feature{padding:18px}.form-card{padding:28px 19px}.form-grid{grid-template-columns:1fr}.form-card textarea{margin-top:14px}.footer-inner{align-items:flex-start;flex-direction:column}.modal-card{grid-template-columns:1fr;max-height:92vh}.modal .product-art{height:260px;min-height:0}.modal-copy{padding:25px}.modal-copy h2{font-size:1.9rem}}
+    @media(max-width:680px){.admin-card{padding:20px 14px}.admin-head{align-items:flex-start}.admin-head .button{min-height:40px;padding-inline:14px}.admin-grid{grid-template-columns:1fr}.admin-list{border-right:0;border-bottom:1px solid var(--line);padding-right:0;padding-bottom:10px;max-height:190px}.admin-two{grid-template-columns:1fr}.photo-previews{grid-template-columns:repeat(3,minmax(0,1fr))}.admin-actions{flex-wrap:wrap}.admin-actions .button{flex:1}}
+    @media print{body{background:white;color:#111}.no-print,header,.inquiry,footer,.modal{display:none!important}.story,.export{background:white}.product-card,.spec-card,.feature{break-inside:avoid;background:white;color:#111;border:1px solid #ddd}.product-info h3,.story-copy h2,.section-heading h2,.feature h3,.spec-card h2{color:#111}.product-meta,.product-info,.story-copy p,.feature p{color:#444}.product-art{background:#f4f1e9}.product-grid{grid-template-columns:repeat(3,1fr)}}
+  </style>
+</head>
+<body>
+  <header>
+    <div class="wrap nav">
+      <a class="brand" href="#hero" aria-label="TARAKEDU home"><strong>TARAKEDU</strong><small>Sumba Wire Art</small></a>
+      <nav class="nav-links" id="nav-links" aria-label="Main navigation">
+        <a href="#story" data-i18n="nav_story">Story</a><a href="#collection" data-i18n="nav_collection">Collection</a><a href="#export" data-i18n="nav_export">Export &amp; B2B</a><a href="#contact" data-i18n="nav_contact">Contact</a>
+      </nav>
+      <div class="nav-tools">
+        <div class="lang" aria-label="Choose language"><button type="button" class="active" id="lang-en" aria-pressed="true">EN</button><button type="button" id="lang-id" aria-pressed="false">ID</button></div>
+        <button type="button" id="menu-toggle" class="menu-toggle" aria-label="Open navigation menu" aria-expanded="false">☰</button>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <section class="hero" id="hero">
+      <div class="hero-content">
+        <div class="hero-mark eyebrow" data-i18n="hero_eyebrow">PT Nima Tarakedu Jaya · Sumba &amp; Bali</div>
+        <h1>TARAKEDU</h1><p class="hero-subtitle">Sumba Wire Art</p>
+        <p class="tagline" data-i18n="hero_tagline">“Handcrafted Heritage Woven in Metal”</p>
+        <p class="hero-copy" data-i18n="hero_intro">An editorial export catalog of hand-woven wire necklaces and earrings crafted in East Sumba and Bali by PT Nima Tarakedu Jaya.</p>
+        <div class="actions no-print"><a class="button primary" href="#collection" data-i18n="cta_explore">Explore Collection</a><button type="button" class="button outline" id="print-button" data-i18n="cta_print">Print / Save PDF</button></div>
+      </div>
+    </section>
+
+    <section class="story" id="story">
+      <div class="wrap story-grid">
+        <div class="spec-card">
+          <div class="eyebrow" data-i18n="story_badge">Craftsmanship</div><h2 data-i18n="story_heading">Hand-Woven Wire Architecture</h2>
+          <dl><div class="spec"><dt data-i18n="spec_metal">Metals</dt><dd>Brass, Copper, Stainless</dd></div><div class="spec"><dt data-i18n="spec_gauge">Gauge</dt><dd>0.25 mm – 0.9 mm</dd></div><div class="spec"><dt data-i18n="spec_origin">Workshop</dt><dd>Sumba Timur &amp; Bali</dd></div></dl>
+        </div>
+        <div class="story-copy"><span class="eyebrow">PT Nima Tarakedu Jaya</span><h2 data-i18n="story_title">Ancestral Sumba Wire Weaving for Global Boutiques</h2><p data-i18n="story_p1">Each TARAKEDU piece is woven by hand, shaped slowly from fine wire into expressive forms. Rooted in Sumba and made for a world of independent boutiques, every piece carries the mark of its maker.</p></div>
+      </div>
+    </section>
+
+    <section id="collection">
+      <div class="wrap">
+        <div class="section-heading"><span class="eyebrow" data-i18n="col_eyebrow">Export Editions</span><h2 data-i18n="col_title">Wire Art Catalog</h2></div>
+        <div class="catalog-toolbar no-print"><button type="button" class="edit-catalog-btn" id="open-admin">+ Kelola produk &amp; foto</button></div>
+        <div class="filters no-print" role="group" aria-label="Filter products">
+          <button class="filter active" data-filter="All" data-i18n="cat_all">All</button><button class="filter" data-filter="Necklaces" data-i18n="cat_necklaces">Necklaces</button><button class="filter" data-filter="Earrings" data-i18n="cat_earrings">Earrings</button><button class="filter" data-filter="Bracelets" data-i18n="cat_bracelets">Bracelets</button><button class="filter" data-filter="Rings" data-i18n="cat_rings">Rings</button><button class="filter" data-filter="Bags" data-i18n="cat_bags">Bags</button><button class="filter" data-filter="Home Decor" data-i18n="cat_home_decor">Home Decor</button>
+        </div>
+        <div class="product-grid" id="product-grid" aria-live="polite"></div>
+      </div>
+    </section>
+
+    <section class="export" id="export">
+      <div class="wrap">
+        <div class="section-heading"><span class="eyebrow" data-i18n="b2b_eyebrow">Wholesale &amp; Logistics</span><h2 data-i18n="b2b_title">B2B Export &amp; Cargo Packing</h2></div>
+        <div class="features">
+          <article class="feature"><div class="feature-num">01</div><h3 data-i18n="b2b_1_t">Flexible MOQ</h3><p data-i18n="b2b_1_d">Starts at 10 pairs or pieces per SKU for international wholesale buyers.</p></article>
+          <article class="feature"><div class="feature-num">02</div><h3 data-i18n="b2b_2_t">Bespoke Finishes</h3><p data-i18n="b2b_2_d">Custom wire colors, alloys, and private-label export hang tags.</p></article>
+          <article class="feature"><div class="feature-num">03</div><h3 data-i18n="b2b_3_t">Lead Time</h3><p data-i18n="b2b_3_d">Samples in 7–10 days; bulk production in 3–5 weeks.</p></article>
+          <article class="feature"><div class="feature-num">04</div><h3 data-i18n="b2b_4_t">Cargo Packing</h3><p data-i18n="b2b_4_d">Anti-tarnish pouches and protective export cartons. Shipping options arranged for each order.</p></article>
+        </div>
+      </div>
+    </section>
+
+    <section class="inquiry" id="contact">
+      <div class="wrap"><div class="form-card">
+        <div class="section-heading"><span class="eyebrow" data-i18n="form_eyebrow">Direct Desk</span><h2 data-i18n="form_title">B2B Quote Inquiry</h2></div>
+        <form id="quote-form">
+          <div class="form-grid"><input id="input-name" name="name" required autocomplete="name" placeholder="Name / Boutique / Company" aria-label="Name, boutique, or company"><input id="input-email" name="email" type="email" required autocomplete="email" placeholder="Email Address" aria-label="Email address"></div>
+          <div class="form-grid" style="margin-top:14px"><input id="input-country" name="country" required autocomplete="country-name" placeholder="Destination Country" aria-label="Destination country"><input id="input-code" name="codes" placeholder="Product Code(s), e.g. TRK-E08" aria-label="Product codes"></div>
+          <textarea id="input-message" name="message" rows="4" required placeholder="Quantities, colorways, or custom notes..." aria-label="Inquiry details"></textarea>
+          <div class="form-submit"><button class="button primary" type="submit" data-i18n="form_submit">Prepare Inquiry</button></div>
+          <p class="form-note" data-i18n="form_note">This form prepares an email draft in your email app; no information is stored on this website.</p><p class="form-status" id="form-status" role="status" aria-live="polite"></p>
+        </form>
+      </div></div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="wrap footer-inner"><div><a class="brand" href="#hero"><strong>TARAKEDU</strong><small>Sumba Wire Art</small></a><p class="copyright">PT Nima Tarakedu Jaya · Sumba &amp; Bali, Indonesia</p></div><p class="copyright">© <span id="year"></span> PT Nima Tarakedu Jaya. All rights reserved.</p></div>
+  </footer>
+
+  <div class="modal" id="product-modal" role="dialog" aria-modal="true" aria-labelledby="modal-title">
+    <div class="modal-card"><button class="modal-close" id="modal-close" aria-label="Close product details">×</button><div id="modal-art"></div><div class="modal-copy"><span class="eyebrow" id="modal-code"></span><h2 id="modal-title"></h2><div class="muted" id="modal-category"></div><p id="modal-description"></p><a class="button primary" href="#contact" id="modal-inquire" data-i18n="modal_inquire">Inquire about this piece</a></div></div>
+  </div>
+
+  <div class="modal admin-modal" id="admin-modal" role="dialog" aria-modal="true" aria-labelledby="admin-title">
+    <div class="admin-card">
+      <button class="modal-close" id="admin-close" aria-label="Close catalog editor">×</button>
+      <div class="admin-head"><div><span class="eyebrow">Catalog Manager</span><h2 id="admin-title">Kelola Produk &amp; Foto</h2></div><button type="button" class="button outline" id="add-product">+ Produk baru</button></div>
+      <div class="admin-grid">
+        <aside class="admin-list" id="admin-list" aria-label="Product list"></aside>
+        <form class="admin-form" id="admin-form">
+          <input type="hidden" id="admin-edit-index" value="-1">
+          <div class="admin-two">
+            <div><label for="admin-code">Kode produk</label><input id="admin-code" required placeholder="TRK-N11"></div>
+            <div><label for="admin-name">Nama produk</label><input id="admin-name" required placeholder="Nama karya"></div>
+          </div>
+          <div class="admin-two">
+            <div><label for="admin-category">Kategori</label><select id="admin-category"><option value="Necklaces">Kalung / Necklaces</option><option value="Earrings">Anting / Earrings</option><option value="Bracelets">Gelang / Bracelets</option><option value="Rings">Cincin / Rings</option><option value="Bags">Tas / Bags</option><option value="Home Decor">Dekorasi Rumah / Home Decor</option></select></div>
+            <div><label for="admin-metal">Logam</label><input id="admin-metal" placeholder="Brass, Copper, Stainless"></div>
+          </div>
+          <label for="admin-description">Deskripsi</label><textarea id="admin-description" required placeholder="Deskripsi produk"></textarea>
+          <div class="photo-drop">
+            <label for="admin-photos" style="margin:0 0 8px">Unggah banyak foto</label>
+            <input id="admin-photos" type="file" accept="image/*" multiple>
+            <div class="photo-previews" id="photo-previews"></div>
+          </div>
+          <p class="admin-status" id="admin-status" role="status"></p>
+          <div class="admin-actions"><button type="button" class="button outline danger" id="delete-product">Hapus produk</button><button type="submit" class="button primary">Simpan perubahan</button></div>
+        </form>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    const defaultProducts = [
+      {code:"TRK-N01",name:"Savanna Collar",category:"Necklaces",metal:"Brass",shape:"necklace",description:"A sculptural collar inspired by the open grasslands of Sumba, hand-woven from fine brass wire."},
+      {code:"TRK-N02",name:"Ritual Lines",category:"Necklaces",metal:"Copper",shape:"necklace2",description:"Layered copper lines create a flowing statement piece with a warm, softly burnished finish."},
+      {code:"TRK-N03",name:"Island Current",category:"Necklaces",metal:"Stainless steel",shape:"necklace3",description:"An airy, wave-like silhouette shaped by hand in a polished stainless finish."},
+      {code:"TRK-N04",name:"Tidal Form",category:"Necklaces",metal:"Brass",shape:"necklace2",description:"Interlaced wire forms give this lightweight necklace its distinctive tactile rhythm."},
+      {code:"TRK-N05",name:"Weaver's Path",category:"Necklaces",metal:"Copper",shape:"necklace",description:"A considered arrangement of hand-woven strands that layers beautifully over natural fabrics."},
+      {code:"TRK-N06",name:"Golden Canopy",category:"Necklaces",metal:"Brass",shape:"necklace3",description:"Fine brass wires gather into a soft, open form finished entirely by hand."},
+      {code:"TRK-E07",name:"Sunrise Drop",category:"Earrings",metal:"Brass",shape:"earrings",description:"A balanced pair of lightweight wire drops with a warm golden tone."},
+      {code:"TRK-E08",name:"Woven Orbit",category:"Earrings",metal:"Copper",shape:"earrings2",description:"Circular woven forms bring gentle movement and a rich copper glow."},
+      {code:"TRK-E09",name:"Coastal Loop",category:"Earrings",metal:"Stainless steel",shape:"earrings3",description:"Minimal, hand-formed loops in stainless steel for an easy everyday statement."},
+      {code:"TRK-E10",name:"Dawn Petal",category:"Earrings",metal:"Brass",shape:"earrings2",description:"Petal-like wire contours form an expressive pair with a delicate hand-finished texture."}
+    ];
+    let products = loadCatalog();
+    function loadCatalog(){
+      try{
+        const saved=localStorage.getItem("tarakeduCatalog");
+        return saved ? JSON.parse(saved) : defaultProducts.map(p=>({...p,photos:[]}));
+      }catch(error){
+        return defaultProducts.map(p=>({...p,photos:[]}));
+      }
+    }
+    function saveCatalog(){
+      try{
+        localStorage.setItem("tarakeduCatalog",JSON.stringify(products));
+        document.querySelector("#admin-status").textContent="Perubahan tersimpan di browser.";
+        return true;
+      }catch(error){
+        document.querySelector("#admin-status").textContent="Foto terlalu besar untuk penyimpanan browser. Gunakan foto lebih kecil.";
+        return false;
+      }
+    }
+    const translations = {
+      en:{nav_story:"Story",nav_collection:"Collection",nav_export:"Export & B2B",nav_contact:"Contact",hero_eyebrow:"PT Nima Tarakedu Jaya · Sumba & Bali",hero_tagline:"“Handcrafted Heritage Woven in Metal”",hero_intro:"An editorial export catalog of hand-woven wire necklaces and earrings crafted in East Sumba and Bali by PT Nima Tarakedu Jaya.",cta_explore:"Explore Collection",cta_print:"Print / Save PDF",story_badge:"Craftsmanship",story_heading:"Hand-Woven Wire Architecture",spec_metal:"Metals",spec_gauge:"Gauge",spec_origin:"Workshop",story_title:"Ancestral Sumba Wire Weaving for Global Boutiques",story_p1:"Each TARAKEDU piece is woven by hand, shaped slowly from fine wire into expressive forms. Rooted in Sumba and made for a world of independent boutiques, every piece carries the mark of its maker.",col_eyebrow:"Export Editions",col_title:"Wire Art Catalog",cat_all:"All",cat_necklaces:"Necklaces",cat_earrings:"Earrings",cat_bracelets:"Bracelets",cat_rings:"Rings",cat_bags:"Bags",cat_home_decor:"Home Decor",view_details:"View details",b2b_eyebrow:"Wholesale & Logistics",b2b_title:"B2B Export & Cargo Packing",b2b_1_t:"Flexible MOQ",b2b_1_d:"Starts at 10 pairs or pieces per SKU for international wholesale buyers.",b2b_2_t:"Bespoke Finishes",b2b_2_d:"Custom wire colors, alloys, and private-label export hang tags.",b2b_3_t:"Lead Time",b2b_3_d:"Samples in 7–10 days; bulk production in 3–5 weeks.",b2b_4_t:"Cargo Packing",b2b_4_d:"Anti-tarnish pouches and protective export cartons. Shipping options arranged for each order.",form_eyebrow:"Direct Desk",form_title:"B2B Quote Inquiry",form_submit:"Prepare Inquiry",form_note:"This form prepares an email draft in your email app; no information is stored on this website.",modal_inquire:"Inquire about this piece",email_subject:"TARAKEDU wholesale inquiry",email_name:"Name / Boutique / Company",email_country:"Destination Country",email_codes:"Product Codes",email_message:"Inquiry details",email_from:"Reply email"},
+      id:{nav_story:"Cerita",nav_collection:"Koleksi",nav_export:"Ekspor & B2B",nav_contact:"Kontak",hero_eyebrow:"PT Nima Tarakedu Jaya · Sumba & Bali",hero_tagline:"“Warisan Kerajinan yang Teranyam dalam Logam”",hero_intro:"Katalog ekspor editorial perhiasan kawat tenun tangan dari Sumba Timur dan Bali oleh PT Nima Tarakedu Jaya.",cta_explore:"Jelajahi Koleksi",cta_print:"Cetak / Simpan PDF",story_badge:"Keahlian",story_heading:"Arsitektur Kawat Tenun Tangan",spec_metal:"Logam",spec_gauge:"Ketebalan",spec_origin:"Lokakarya",story_title:"Tenun Kawat Leluhur Sumba untuk Butik Dunia",story_p1:"Setiap karya TARAKEDU ditenun dengan tangan, dibentuk perlahan dari kawat halus menjadi bentuk yang ekspresif. Berakar di Sumba dan dibuat untuk butik independen di seluruh dunia, setiap karya membawa jejak pembuatnya.",col_eyebrow:"Edisi Ekspor",col_title:"Katalog Seni Kawat",cat_all:"Semua",cat_necklaces:"Kalung",cat_earrings:"Anting",cat_bracelets:"Gelang",cat_rings:"Cincin",cat_bags:"Tas",cat_home_decor:"Dekorasi Rumah",view_details:"Lihat detail",b2b_eyebrow:"Grosir & Logistik",b2b_title:"Ekspor B2B & Pengemasan Kargo",b2b_1_t:"MOQ Fleksibel",b2b_1_d:"Mulai dari 10 pasang atau buah per SKU untuk pembeli grosir internasional.",b2b_2_t:"Finishing Khusus",b2b_2_d:"Warna kawat, paduan logam, dan label gantung ekspor privat sesuai pesanan.",b2b_3_t:"Waktu Produksi",b2b_3_d:"Sampel 7–10 hari; produksi massal 3–5 minggu.",b2b_4_t:"Pengemasan Kargo",b2b_4_d:"Kantong anti-noda dan karton ekspor pelindung. Pilihan pengiriman disesuaikan untuk setiap pesanan.",form_eyebrow:"Layanan Langsung",form_title:"Permintaan Penawaran B2B",form_submit:"Siapkan Permintaan",form_note:"Formulir ini menyiapkan draf email di aplikasi email Anda; informasi tidak disimpan di situs ini.",modal_inquire:"Tanyakan karya ini",email_subject:"Permintaan grosir TARAKEDU",email_name:"Nama / Butik / Perusahaan",email_country:"Negara tujuan",email_codes:"Kode produk",email_message:"Detail permintaan",email_from:"Email balasan"}
+    };
+    let language="en", activeFilter="All", returnFocus=null;
+    const words=()=>translations[language];
+    function escapeHtml(value){
+      return String(value||"").replace(/[&<>"']/g,char=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#039;"})[char]);
+    }
+    function jewelrySvg(shape){
+      const stroke="#c8a96e", fine="#dfc492";
+      const paths={
+        necklace:`<path d="M22 30 Q76 151 130 30"/><path d="M31 49 Q76 153 121 49"/><path d="M41 69 Q76 150 111 69"/><path d="M50 87 Q76 142 102 87"/><path d="M59 104 Q76 137 93 104"/>`,
+        necklace2:`<path d="M20 31 Q76 139 132 31"/><path d="M30 43 Q76 155 122 43"/><path d="M39 54 Q76 123 113 54"/><path d="M48 68 Q76 159 104 68"/><path d="M57 81 Q76 138 95 81"/>`,
+        necklace3:`<path d="M20 29 Q76 165 132 29"/><path d="M29 36 Q76 145 123 36"/><path d="M38 43 Q76 126 114 43"/><path d="M48 48 Q76 108 104 48"/>`,
+        earrings:`<path d="M43 32 C15 50 22 101 43 112 C64 101 70 50 43 32Z"/><path d="M109 32 C82 50 89 101 109 112 C130 101 137 50 109 32Z"/><path d="M43 42 C28 61 32 91 43 101 C54 91 58 61 43 42Z"/><path d="M109 42 C94 61 98 91 109 101 C120 91 124 61 109 42Z"/><path d="M43 27v-8m66 8v-8"/>`,
+        earrings2:`<path d="M43 28 C14 42 21 91 43 107 C65 91 72 42 43 28Z"/><path d="M109 28 C80 42 87 91 109 107 C131 91 138 42 109 28Z"/><path d="M43 39 C31 55 31 79 43 94 C55 79 55 55 43 39Z"/><path d="M109 39 C97 55 97 79 109 94 C121 79 121 55 109 39Z"/><circle cx="43" cy="27" r="3"/><circle cx="109" cy="27" r="3"/>`,
+        earrings3:`<ellipse cx="43" cy="68" rx="20" ry="38"/><ellipse cx="109" cy="68" rx="20" ry="38"/><path d="M43 25v-8m66 8v-8"/><path d="M43 38c-12 15-12 43 0 59m66-59c12 15 12 43 0 59"/>`
+      };
+      return `<svg viewBox="0 0 152 180" fill="none" stroke="${stroke}" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${paths[shape]}<path d="M76 128l-5 8 5 7 5-7-5-8Z" stroke="${fine}"/><circle cx="76" cy="149" r="2" fill="${fine}" stroke="none"/></svg>`;
+    }
+    function renderProducts(){
+      const shown=products.filter(p=>activeFilter==="All"||p.category===activeFilter);
+      document.querySelector("#product-grid").innerHTML=shown.map(p=>`<article class="product-card"><div class="product-art">${productVisual(p)}</div><div class="product-info"><span class="product-code">${escapeHtml(p.code)}</span><h3>${escapeHtml(p.name)}</h3><div class="product-meta"><span>${categoryLabel(p.category)} · ${escapeHtml(p.metal)}</span><button class="details-link" type="button" data-product="${escapeHtml(p.code)}">${words().view_details} ↗</button></div></div></article>`).join("");
+    }
+    function categoryLabel(category){
+      const labels={Necklaces:language==="en"?"Necklace":"Kalung",Earrings:language==="en"?"Earrings":"Anting",Bracelets:words().cat_bracelets,Rings:words().cat_rings,Bags:words().cat_bags,"Home Decor":words().cat_home_decor};
+      return labels[category]||escapeHtml(category);
+    }
+    function productVisual(p){
+      if(p.photos && p.photos.length){
+        if(p.photos.length===1)return `<img class="product-photo" src="${p.photos[0]}" alt="${escapeHtml(p.name)}">`;
+        const visible=p.photos.slice(0,4).map(src=>`<img src="${src}" alt="${escapeHtml(p.name)}">`).join("");
+        return `<div class="photo-grid ${p.photos.length>3?"many":""}">${visible}</div>`;
+      }
+      return jewelrySvg(p.shape||"necklace");
+    }
+    function setLanguage(next){
+      language=next;document.documentElement.lang=next;
+      document.querySelectorAll("[data-i18n]").forEach(el=>{const key=el.dataset.i18n;if(words()[key])el.textContent=words()[key]});
+      document.querySelectorAll(".lang button").forEach(btn=>{const selected=btn.id===`lang-${next}`;btn.classList.toggle("active",selected);btn.setAttribute("aria-pressed",String(selected))});
+      renderProducts();
+    }
+    function openProduct(code){
+      const p=products.find(item=>item.code===code);if(!p)return;
+      returnFocus=document.activeElement;
+      document.querySelector("#modal-art").innerHTML=`<div class="product-art">${productVisual(p)}</div>`;
+      document.querySelector("#modal-code").textContent=p.code;
+      document.querySelector("#modal-title").textContent=p.name;
+      document.querySelector("#modal-category").textContent=`${categoryLabel(p.category)} · ${p.metal}`;
+      document.querySelector("#modal-description").textContent=p.description;
+      const modal=document.querySelector("#product-modal");modal.classList.add("open");document.body.style.overflow="hidden";document.querySelector("#modal-close").focus();
+    }
+    function closeModal(){document.querySelector("#product-modal").classList.remove("open");document.body.style.overflow="";if(returnFocus)returnFocus.focus()}
+    let adminDraftPhotos=[];
+
+    function openAdmin(){
+      document.querySelector("#admin-modal").classList.add("open");
+      document.body.style.overflow="hidden";
+      renderAdminList();
+      selectAdminProduct(products.length?0:-1);
+      document.querySelector("#admin-close").focus();
+    }
+    function closeAdmin(){
+      document.querySelector("#admin-modal").classList.remove("open");
+      document.body.style.overflow="";
+    }
+    function renderAdminList(){
+      const list=document.querySelector("#admin-list");
+      list.innerHTML=products.map((p,index)=>`<button type="button" class="admin-item" data-admin-index="${index}"><span><strong>${escapeHtml(p.name)}</strong><small>${escapeHtml(p.code)} · ${escapeHtml(p.category)}</small></span><small>${p.photos?.length||0} foto</small></button>`).join("")||'<p class="muted">Belum ada produk.</p>';
+    }
+    function selectAdminProduct(index){
+      document.querySelector("#admin-edit-index").value=String(index);
+      document.querySelectorAll(".admin-item").forEach((item,itemIndex)=>item.classList.toggle("active",itemIndex===index));
+      if(index<0||!products[index]){
+        document.querySelector("#admin-code").value="";
+        document.querySelector("#admin-name").value="";
+        document.querySelector("#admin-category").value="Necklaces";
+        document.querySelector("#admin-metal").value="";
+        document.querySelector("#admin-description").value="";
+        adminDraftPhotos=[];
+        renderPhotoPreviews();
+        document.querySelector("#delete-product").style.display="none";
+        return;
+      }
+      const p=products[index];
+      document.querySelector("#admin-code").value=p.code||"";
+      document.querySelector("#admin-name").value=p.name||"";
+      document.querySelector("#admin-category").value=p.category||"Necklaces";
+      document.querySelector("#admin-metal").value=p.metal||"";
+      document.querySelector("#admin-description").value=p.description||"";
+      adminDraftPhotos=[...(p.photos||[])];
+      renderPhotoPreviews();
+      document.querySelector("#delete-product").style.display="";
+    }
+    function renderPhotoPreviews(){
+      document.querySelector("#photo-previews").innerHTML=adminDraftPhotos.map((src,index)=>`<div class="photo-preview"><img src="${src}" alt="Foto produk ${index+1}"><button type="button" data-remove-photo="${index}" aria-label="Hapus foto ${index+1}">×</button></div>`).join("");
+    }
+    document.querySelector("#product-grid").addEventListener("click",event=>{const button=event.target.closest("[data-product]");if(button)openProduct(button.dataset.product)});
+    document.querySelectorAll(".filter").forEach(button=>button.addEventListener("click",()=>{activeFilter=button.dataset.filter;document.querySelectorAll(".filter").forEach(item=>item.classList.toggle("active",item===button));renderProducts()}));
+    document.querySelector("#lang-en").addEventListener("click",()=>setLanguage("en"));
+    document.querySelector("#lang-id").addEventListener("click",()=>setLanguage("id"));
+    document.querySelector("#print-button").addEventListener("click",()=>window.print());
+    document.querySelector("#modal-close").addEventListener("click",closeModal);
+    document.querySelector("#product-modal").addEventListener("click",event=>{if(event.target.id==="product-modal")closeModal()});
+    document.addEventListener("keydown",event=>{if(event.key==="Escape"){if(document.querySelector("#product-modal").classList.contains("open"))closeModal();if(document.querySelector("#admin-modal").classList.contains("open"))closeAdmin()}});
+    document.querySelector("#modal-inquire").addEventListener("click",closeModal);
+    const menu=document.querySelector("#nav-links"),menuToggle=document.querySelector("#menu-toggle");
+    menuToggle.addEventListener("click",()=>{const open=menu.classList.toggle("open");menuToggle.setAttribute("aria-expanded",String(open));menuToggle.setAttribute("aria-label",open?"Close navigation menu":"Open navigation menu")});
+    menu.addEventListener("click",event=>{if(event.target.closest("a")){menu.classList.remove("open");menuToggle.setAttribute("aria-expanded","false")}});
+    document.querySelector("#open-admin").addEventListener("click",openAdmin);
+    document.querySelector("#admin-close").addEventListener("click",closeAdmin);
+    document.querySelector("#admin-modal").addEventListener("click",event=>{if(event.target.id==="admin-modal")closeAdmin()});
+    document.querySelector("#admin-list").addEventListener("click",event=>{
+      const item=event.target.closest("[data-admin-index]");
+      if(item)selectAdminProduct(Number(item.dataset.adminIndex));
+    });
+    document.querySelector("#add-product").addEventListener("click",()=>{
+      document.querySelector("#admin-edit-index").value="-1";
+      document.querySelectorAll(".admin-item").forEach(item=>item.classList.remove("active"));
+      selectAdminProduct(-1);
+      document.querySelector("#admin-code").focus();
+    });
+    document.querySelector("#admin-photos").addEventListener("change",async event=>{
+      const files=[...event.target.files];
+      if(!files.length)return;
+      for(const file of files){
+        if(!file.type.startsWith("image/"))continue;
+        const src=await new Promise((resolve,reject)=>{
+          const reader=new FileReader();
+          reader.onload=()=>resolve(reader.result);
+          reader.onerror=reject;
+          reader.readAsDataURL(file);
+        });
+        adminDraftPhotos.push(src);
+      }
+      renderPhotoPreviews();
+      event.target.value="";
+    });
+    document.querySelector("#photo-previews").addEventListener("click",event=>{
+      const button=event.target.closest("[data-remove-photo]");
+      if(!button)return;
+      adminDraftPhotos.splice(Number(button.dataset.removePhoto),1);
+      renderPhotoPreviews();
+    });
+    document.querySelector("#admin-form").addEventListener("submit",event=>{
+      event.preventDefault();
+      const index=Number(document.querySelector("#admin-edit-index").value);
+      const product={
+        code:document.querySelector("#admin-code").value.trim(),
+        name:document.querySelector("#admin-name").value.trim(),
+        category:document.querySelector("#admin-category").value,
+        metal:document.querySelector("#admin-metal").value.trim()||"Brass",
+        description:document.querySelector("#admin-description").value.trim(),
+        shape:index>=0&&products[index]?products[index].shape:"necklace",
+        photos:[...adminDraftPhotos]
+      };
+      if(!product.code||!product.name||!product.description)return;
+      if(index>=0)products[index]=product;else products.push(product);
+      if(saveCatalog()){renderAdminList();renderProducts();selectAdminProduct(index>=0?index:products.length-1);}
+    });
+    document.querySelector("#delete-product").addEventListener("click",()=>{
+      const index=Number(document.querySelector("#admin-edit-index").value);
+      if(index<0||!products[index])return;
+      if(!confirm(`Hapus ${products[index].name}?`))return;
+      products.splice(index,1);
+      if(saveCatalog()){renderAdminList();renderProducts();selectAdminProduct(products.length?0:-1);}
+    });
+    document.querySelector("#quote-form").addEventListener("submit",event=>{
+      event.preventDefault();
+      const form=new FormData(event.currentTarget),t=words();
+      const subject=encodeURIComponent(t.email_subject);
+      const body=encodeURIComponent(`${t.email_name}: ${form.get("name")}\n${t.email_from}: ${form.get("email")}\n${t.email_country}: ${form.get("country")}\n${t.email_codes}: ${form.get("codes")||"—"}\n\n${t.email_message}:\n${form.get("message")}`);
+      document.querySelector("#form-status").textContent=language==="en"?"Opening a draft in your email app. Add the TARAKEDU contact email to send your inquiry.":"Draf email sedang dibuka. Tambahkan alamat email TARAKEDU untuk mengirim permintaan.";
+      window.location.href=`mailto:?subject=${subject}&body=${body}`;
+    });
+    document.querySelector("#year").textContent=new Date().getFullYear();
+    renderProducts();
+  </script>
+</body>
+</html>
