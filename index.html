@@ -263,7 +263,8 @@
         const price=isRetailProduct(p)
           ? `<div class="retail-price">${formatPrice(p.price)}</div>`
           : "";
-        return `<article class="product-card"><div class="product-art">${productVisual(p)}</div><div class="product-info"><span class="product-code">${escapeHtml(p.code)}</span><h3>${escapeHtml(p.name)}</h3>${price}<div class="product-meta"><span>${categoryLabel(p.category)} · ${escapeHtml(p.metal)}</span><button class="details-link" type="button" data-product="${escapeHtml(p.code)}">${words().view_details} ↗</button></div>${action}</div></article>`;
+        const anchorCode=encodeURIComponent(String(p.code));
+        return `<article class="product-card" id="product-${escapeHtml(anchorCode)}"><div class="product-art" id="photo-${escapeHtml(anchorCode)}">${productVisual(p)}</div><div class="product-info"><span class="product-code">${escapeHtml(p.code)}</span><h3>${escapeHtml(p.name)}</h3>${price}<div class="product-meta"><span>${categoryLabel(p.category)} · ${escapeHtml(p.metal)}</span><button class="details-link" type="button" data-product="${escapeHtml(p.code)}">${words().view_details} ↗</button></div>${action}</div></article>`;
       }).join("");
       renderCart();
     }
@@ -335,8 +336,21 @@
     function checkoutCart(){
       const lines=cartLines();
       if(!lines.length)return;
-      const itemLines=lines.map(({item,product})=>`${product.name} | Kode: ${product.code} | Jumlah: ${item.quantity} | Harga satuan: ${formatPrice(product.price)} | Subtotal: ${formatPrice(Number(product.price)*item.quantity)}`);
-      const message=["Halo TARAKEDU, saya ingin checkout pesanan berikut:",...itemLines,`Total produk: ${formatPrice(cartTotal())}`,"Belum termasuk ongkir, mohon informasikan ongkir melalui WhatsApp."].join("\n");
+      const baseUrl=window.location.protocol==="http:"||window.location.protocol==="https:"
+        ? `${window.location.origin}${window.location.pathname}`
+        : "https://rintolunggi-rgb.github.io/tarakedu-sumba-wire-art/";
+      const itemLines=lines.map(({item,product})=>{
+        const anchorCode=encodeURIComponent(String(product.code));
+        return [
+          `Nama produk: ${product.name}`,
+          `Kode produk: ${product.code}`,
+          `Jumlah: ${item.quantity}`,
+          `Harga satuan: ${formatPrice(product.price)}`,
+          `Link foto: ${baseUrl}#photo-${anchorCode}`,
+          `Link katalog: ${baseUrl}#product-${anchorCode}`
+        ].join("\n");
+      });
+      const message=["Halo TARAKEDU, saya ingin checkout pesanan berikut:",itemLines.join("\n\n"),`Total bayaran: ${formatPrice(cartTotal())}`,"Belum termasuk ongkir, ongkir dihitung lewat WhatsApp."].join("\n\n");
       window.open(`https://wa.me/6285238344079?text=${encodeURIComponent(message)}`,"_blank","noopener,noreferrer");
     }
     function categoryLabel(category){
@@ -544,6 +558,9 @@
     });
     document.querySelector("#year").textContent=new Date().getFullYear();
     renderProducts();
+    if(location.hash.startsWith("#photo-")||location.hash.startsWith("#product-")){
+      requestAnimationFrame(()=>document.getElementById(decodeURIComponent(location.hash.slice(1)))?.scrollIntoView({block:"center"}));
+    }
   </script>
 </body>
 </html>
