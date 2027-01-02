@@ -85,6 +85,7 @@
         <div class="filters no-print" role="group" aria-label="Filter products">
           <button class="filter active" data-filter="All" data-i18n="cat_all">All</button><button class="filter" data-filter="Necklaces" data-i18n="cat_necklaces">Necklaces</button><button class="filter" data-filter="Earrings" data-i18n="cat_earrings">Earrings</button><button class="filter" data-filter="Bracelets" data-i18n="cat_bracelets">Bracelets</button><button class="filter" data-filter="Rings" data-i18n="cat_rings">Rings</button><button class="filter" data-filter="Bags" data-i18n="cat_bags">Bags</button><button class="filter" data-filter="Home Decor" data-i18n="cat_home_decor">Home Decor</button>
         </div>
+        <p class="muted" id="catalog-status" role="status" aria-live="polite"></p>
         <div class="product-grid" id="product-grid" aria-live="polite"></div>
       </div>
     </section>
@@ -200,6 +201,7 @@
     </div>
   </div>
 
+  <script src="supabase-config.js"></script>
   <script>
     const WHOLESALE_PRICING={minimumQuantity:10,tiers:[{quantity:10,retailPercent:50},{quantity:50,retailPercent:45},{quantity:100,retailPercent:40}],minimumProfitMargin:0.3};
     const defaultProducts = [
@@ -214,7 +216,7 @@
       {code:"TRK-E09",name:"Coastal Loop",category:"Earrings",metal:"Stainless steel",shape:"earrings3",description:"Minimal, hand-formed loops in stainless steel for an easy everyday statement."},
       {code:"TRK-E10",name:"Dawn Petal",category:"Earrings",metal:"Brass",shape:"earrings2",description:"Petal-like wire contours form an expressive pair with a delicate hand-finished texture."}
     ];
-    let products = loadCatalog();
+    let products = [];
     function normalizeSpelling(value){
       return String(value??"").replace(/\bstenless\b/gi,"Stainless");
     }
@@ -233,6 +235,52 @@
       }catch(error){
         return defaultProducts.map(p=>({...p,name:normalizeSpelling(p.name),metal:normalizeSpelling(p.metal),description:normalizeSpelling(p.description),weight:"",size:"",minOrder:"",salesType:"wholesale",price:null,photos:[],mainPhotoIndex:0,stock:1,inStock:true,visible:true}));
       }
+    }
+    async function loadPublicCatalog(){
+      const config=window.TARAKEDU_SUPABASE_CONFIG||{};
+      if(!config.url||!config.anonKey)throw new Error("Katalog publik belum tersedia.");
+      const endpoint=new URL("/rest/v1/public_catalog",config.url);
+      endpoint.searchParams.set("select","code,name,category,metal,description,shape,stock,photos,mainPhotoIndex,visible,salesType,price");
+      endpoint.searchParams.set("order","code.asc");
+      const response=await fetch(endpoint,{
+        headers:{apikey:config.anonKey,Authorization:`Bearer ${config.anonKey}`}
+      });
+      if(!response.ok)throw new Error("Katalog publik belum tersedia.");
+      const rows=await response.json();
+      if(!Array.isArray(rows))throw new Error("Katalog publik belum tersedia.");
+      const byCode=new Map();
+      for(const row of rows){
+        if(!row.visible||!row.code)continue;
+        if(!byCode.has(row.code))byCode.set(row.code,[]);
+        byCode.get(row.code).push(row);
+      }
+      products=[...byCode.values()].map(priceRows=>{
+        const retail=priceRows.find(row=>["retail","eceran"].includes(String(row.salesType||"").toLowerCase()));
+        const base=retail||priceRows[0];
+        const publicPrices=priceRows
+          .filter(row=>["retail","eceran","wholesale","grosir"].includes(String(row.salesType||"").toLowerCase())&&Number.isFinite(Number(row.price))&&Number(row.price)>0)
+          .map(row=>({salesType:String(row.salesType).toLowerCase(),price:Number(row.price)}));
+        return {
+          code:base.code,
+          name:normalizeSpelling(base.name),
+          category:base.category,
+          metal:normalizeSpelling(base.metal),
+          description:normalizeSpelling(base.description),
+          shape:base.shape,
+          stock:Number(base.stock)||0,
+          photos:Array.isArray(base.photos)?base.photos:[],
+          mainPhotoIndex:Number.isInteger(base.mainPhotoIndex)?base.mainPhotoIndex:0,
+          visible:base.visible===true,
+          salesType:retail?"retail":"wholesale",
+          price:retail&&Number.isFinite(Number(retail.price))?Number(retail.price):null,
+          publicPrices,
+          weight:"",
+          size:"",
+          minOrder:WHOLESALE_PRICING.minimumQuantity,
+          inStock:Number(base.stock)>0
+        };
+      });
+      return products;
     }
     function saveCatalog(){
       try{
@@ -332,7 +380,7 @@
     translations.id.cart_unit="per item";
     translations.en.cart_shipping="Excludes shipping; shipping cost will be confirmed via WhatsApp.";
     translations.id.cart_shipping="Belum termasuk ongkir, ongkir dihitung lewat WhatsApp.";
-    let language="en", activeFilter="All", returnFocus=null;
+    let language="en", activeFilter="All", returnFocus=null, catalogLoadFailed=false;
     let cart=[];
     const words=()=>translations[language];
     function escapeHtml(value){
@@ -365,6 +413,13 @@
         const stock=stockLabel(p.stock);
         return `<article class="product-card" id="product-${escapeHtml(anchorCode)}"><div class="product-art" id="photo-${escapeHtml(anchorCode)}">${productVisual(p)}</div><div class="product-info"><span class="product-code">${escapeHtml(p.code)}</span><h3>${escapeHtml(p.name)}</h3>${productPrices(p)}${stock}<div class="product-meta"><span>${categoryLabel(p.category)} · ${escapeHtml(p.metal)}</span><button class="details-link" type="button" data-product="${escapeHtml(p.code)}">${words().view_details} ↗</button></div>${productSpecs(p)}${actions}</div></article>`;
       }).join("");
+      if(!shown.length){
+        document.querySelector("#catalog-status").textContent=catalogLoadFailed
+          ?(language==="en"?"The catalog is temporarily unavailable. Please check back later.":"Katalog sedang tidak tersedia. Silakan coba kembali nanti.")
+          :(language==="en"?"No products are currently listed.":"Belum ada produk yang ditampilkan.");
+      }else{
+        document.querySelector("#catalog-status").textContent="";
+      }
       renderCart();
     }
     function hasRetailPrice(product){
@@ -375,6 +430,13 @@
       return Math.round((Number(product.price)*tier.retailPercent/100)/1000)*1000;
     }
     function productPrices(product){
+      if(Array.isArray(product.publicPrices)){
+        const retail=product.publicPrices.find(item=>["retail","eceran"].includes(item.salesType));
+        const publishedWholesale=product.publicPrices.find(item=>["wholesale","grosir"].includes(item.salesType));
+        const minimumTier=WHOLESALE_PRICING.tiers.find(tier=>tier.quantity===WHOLESALE_PRICING.minimumQuantity);
+        const wholesale=publishedWholesale?.price??(retail&&minimumTier?wholesalePrice({price:retail.price},minimumTier):null);
+        return `<div class="product-prices"><div class="product-price-row"><span>${words().retail_price_label}</span><strong>${retail?formatPrice(retail.price):words().price_not_set}</strong></div><div class="product-price-row"><span>${words().wholesale_from}</span><strong>${wholesale===null?words().price_not_set:formatPrice(wholesale)}</strong></div><p class="product-minimum">${words().minimum_pcs.replace("{count}",WHOLESALE_PRICING.minimumQuantity)}</p></div>`;
+      }
       const retail=hasRetailPrice(product)?formatPrice(product.price):words().price_not_set;
       const minimumTier=WHOLESALE_PRICING.tiers.find(tier=>tier.quantity===WHOLESALE_PRICING.minimumQuantity);
       const wholesale=minimumTier?wholesalePrice(product,minimumTier):null;
@@ -899,7 +961,14 @@
       window.open(whatsappUrl,"_blank","noopener,noreferrer");
     });
     document.querySelector("#year").textContent=new Date().getFullYear();
-    renderProducts();
+    loadPublicCatalog().then(()=>{
+      catalogLoadFailed=false;
+      renderProducts();
+    }).catch(()=>{
+      catalogLoadFailed=true;
+      products=[];
+      renderProducts();
+    });
     if(location.hash.startsWith("#photo-")||location.hash.startsWith("#product-")){
       requestAnimationFrame(()=>document.getElementById(decodeURIComponent(location.hash.slice(1)))?.scrollIntoView({block:"center"}));
     }
